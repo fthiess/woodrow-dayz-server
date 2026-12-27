@@ -32,7 +32,7 @@ Not tried yet, as far as we know:
 ## Rules
 
 - **Change the repo, then deploy.** Never edit files on the server, apart from `secrets.env`, the admin files, and Advanced Groups' settings.
-- **Ask the owner first** before any `terraform apply`, merging a pull request, deleting anything in Google Cloud, or taking the server down while people are playing. GitHub does not enforce the checks on this repo, so passing CI is not permission to merge.
+- **Ask the owner first** before any `terraform apply`, merging a pull request, deleting anything in Google Cloud, or taking the server down while people are playing. GitHub only lets a change into `main` through a pull request that has passed all four checks, but passing them is not permission to merge.
 - **The owner types all passwords**, including Steam's. Never ask for them or print `secrets.env`.
 - **Player data stays on the server.** Names, Steam IDs and recordings do not go into git, commit messages, pull requests or chat. Hide them when you show logs.
 - **Leave the rest of the project alone.** `broadsky-servers` also holds things that don't belong to DayZ. Only touch what `terraform/` manages.
