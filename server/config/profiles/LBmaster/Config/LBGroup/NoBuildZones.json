@@ -1,0 +1,125 @@
+{
+    "version": 2,
+    "enabled": 1,
+    "displayOnMap": 1,
+    "notificationTitle": "#lb_ag_no_build_title",
+    "notificationMessage": "#lb_ag_no_build_here",
+    "ignoreItems": [
+        "LandMineTrap",
+        "BearTrap",
+        "Fireplace"
+    ],
+    "circleColorR": 255,
+    "circleColorG": 100,
+    "circleColorB": 50,
+    "zones": [
+        {
+            "name": "Dambog",
+            "x": 730,
+            "y": 1210,
+            "r": 705
+        },
+        {
+            "name": "Lukow airfield",
+            "x": 4020,
+            "y": 10350,
+            "r": 755
+        },
+        {
+            "name": "Radunin",
+            "x": 7570,
+            "y": 6210,
+            "r": 705
+        },
+        {
+            "name": "Swarog",
+            "x": 5100,
+            "y": 2190,
+            "r": 400
+        },
+        {
+            "name": "Branzow",
+            "x": 2210,
+            "y": 11040,
+            "r": 450
+        },
+        {
+            "name": "Krsnik",
+            "x": 7830,
+            "y": 9820,
+            "r": 475
+        },
+        {
+            "name": "West of Tarnow",
+            "x": 8220,
+            "y": 10930,
+            "r": 300
+        },
+        {
+            "name": "Borek",
+            "x": 9850,
+            "y": 8520,
+            "r": 190
+        },
+        {
+            "name": "Lembork",
+            "x": 8990,
+            "y": 6660,
+            "r": 250
+        },
+        {
+            "name": "Northwest of Rodzanica",
+            "x": 7490,
+            "y": 2700,
+            "r": 365
+        },
+        {
+            "name": "Nidek",
+            "x": 6450,
+            "y": 8190,
+            "r": 190
+        },
+        {
+            "name": "Adamow",
+            "x": 4430,
+            "y": 6740,
+            "r": 225
+        },
+        {
+            "name": "Nadbor",
+            "x": 5610,
+            "y": 3760,
+            "r": 190
+        },
+        {
+            "name": "East of Nadbor",
+            "x": 9920,
+            "y": 3870,
+            "r": 250
+        },
+        {
+            "name": "Rodzanica",
+            "x": 8910,
+            "y": 2050,
+            "r": 165
+        },
+        {
+            "name": "Kopa prison",
+            "x": 5530,
+            "y": 8750,
+            "r": 90
+        },
+        {
+            "name": "Sarnowek",
+            "x": 4460,
+            "y": 4810,
+            "r": 165
+        },
+        {
+            "name": "Polana",
+            "x": 3310,
+            "y": 2050,
+            "r": 150
+        }
+    ]
+}

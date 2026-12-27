@@ -1,0 +1,46 @@
+# Loot tables that come from the mods' authors. Their files are not in this repo: each start
+# reads them from the installed mods and makes the changes listed here.
+#
+#   [name]
+#   file = "@mod/types.xml"           # inside the installed mod, in lowercase
+#   url = "...", sha256 = "..."       # instead of file, if the author only publishes it on the web.
+#                                     # ./dayz update downloads it once, and refuses any other version
+#   scale = 0.5                       # multiplies nominal and min, rounded up; min is at most nominal
+#   skip = ["Item"]                   # items to leave out
+#   amounts = { Item = [15, 7] }      # nominal and min for one item
+#
+# Always done: Tier4 becomes Tier3 where the map has no Tier4, and other places, tiers, tags and
+# categories that the map does not have are removed.
+
+[carcover]
+file = "@carcover/types.xml"
+# Only civilian nets, and fewer of them.
+amounts = { CamoNetWinter = [0, 0], CamoNetCivil = [30, 15], CamoNetDesert = [0, 0] }
+
+[mmg_storage]
+file = "@mmg_base_storage/files/mmg_storage_types.xml"
+# The mod no longer has these.
+skip = [
+    "mmg_trashcan_red",
+    "mmg_trashcan_yellow",
+    "mmg_trashcan_green",
+    "mmg_trashcontainer_green_static",
+    "mmg_trashcontainer_orange_static",
+    "mmg_supply_crate_unfinished_wood",
+    "mmg_supply_crate_unfinished_grey",
+]
+
+[mounts_and_sights]
+# The mod's own readme links to this.
+url = "https://pastebin.com/raw/JJWbyMU3"
+sha256 = "a19b1fec7feb81564eac0b7215798f68e14fc14902b618054b213842b95ebf9a"
+
+[rag_basebuilding]
+file = "@rag_basebuilding/types/rag_basebuilding.xml"
+
+[tire_rack]
+file = "@zens_tire_rack/types.xml"
+
+[windstride]
+file = "@windstridesclothingpack/extras/types.xml"
+scale = 0.5 # in full it would add over 1,000 items

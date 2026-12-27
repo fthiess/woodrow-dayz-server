@@ -1,0 +1,72 @@
+#!/bin/bash
+# Day-to-day control of the DayZ server. Run it on the server, in /opt/dayz/server.
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./dayz COMMAND
+
+  check     Validate the configuration
+  login     Sign in to Steam (needed once, and after losing the data disk)
+  update    Stop the server, update the game and mods, start it again
+            (add --dry-run to only list what would be updated)
+  start     Build the image if needed and start the server
+  stop      Save the world and stop
+  restart   Stop, then start with the current configuration
+  say TEXT  Show everyone in the game a chat message
+  status    Show whether it is running, and what is installed
+  logs      Follow the server's output (Ctrl-C to leave)
+EOF
+}
+
+cd "$(dirname "$(readlink -f "$0")")"
+data=${DAYZ_DATA:-/srv/dayz}
+tools() { docker compose --profile tools run --rm --build tools "$@"; }
+
+case "${1:-}" in
+  check) tools check ;;
+  login) tools login ;;
+  update)
+    if [[ ${2:-} == --dry-run ]]; then
+      tools update --dry-run
+      exit
+    fi
+    tools check # find mistakes before stopping the server
+    docker compose stop server
+    if ! tools update; then
+      echo "Update failed; the server is still stopped. Fix the problem and run ./dayz update again." >&2
+      exit 1
+    fi
+    docker compose up -d --build server
+    ;;
+  start)
+    tools check --installed
+    docker compose up -d --build server
+    ;;
+  stop) docker compose stop server ;;
+  restart)
+    tools check --installed # find problems while the old server is still running
+    docker compose up -d --build --force-recreate server
+    ;;
+  say)
+    shift
+    docker compose exec -T server python3 /usr/local/bin/manage.py say -- "$@"
+    ;;
+  status)
+    docker compose ps --all server
+    if [[ -e $data/versions/current.json ]]; then
+      cat "$data/versions/current.json"
+    elif [[ -x $data/versions ]]; then
+      echo "Nothing installed yet"
+    else
+      echo "Cannot read $data/versions" >&2
+      exit 1
+    fi
+    ;;
+  logs) docker compose logs --follow --tail 100 server ;;
+  -h | --help | help) usage ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

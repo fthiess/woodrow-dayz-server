@@ -1,0 +1,20 @@
+{
+    "Version": 5,
+    "EnableRaGDigitalCodeLock": 1,
+    "DigitalCodeLockAutoLockOnClose": 1,
+    "DigitalCodeLockRememberAccess": 1,
+    "DigitalCodeLockOwnerOnlyReset": 1,
+    "DigitalCodeLockOwnerOnlyRemove": 1,
+    "DigitalCodeLockRequireBattery": 0,
+    "DigitalCodeLockEnableRaiding": 1,
+    "DigitalCodeLockEnableVanillaTents": 1,
+    "DigitalCodeLockEnableVanillaFences": 1,
+    "DigitalCodeLockDeleteAfterRaid": 1,
+    "DigitalCodeLockRaidTimeSeconds": 900.0,
+    "DigitalCodeLockRaidIncrements": 5,
+    "DigitalCodeLockRaidToolDamage": 100.0,
+    "DigitalCodeLockRaidTools": [
+        "mmg_raidsaw"
+    ],
+    "AdminSteamIds": []
+}

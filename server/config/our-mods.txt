@@ -1,0 +1,4 @@
+# Mods that we wrote. They run only on the server, so players don't download them.
+# scripts/deploy.sh fetches exactly this commit and sends it to config/mods/.
+# Folder in the repo  Repo  Commit
+DayZChatCommands https://github.com/fthiess/dayz-chat-commands f085556d5fbf1b52c5dcad5ee1894524ee18e216

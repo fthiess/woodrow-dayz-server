@@ -1,0 +1,15 @@
+# When the server restarts, and when raiding is allowed. All times are Mountain Time.
+# SERVER-GUIDE-FOR-PLAYERS.md repeats the raid hours, so change both.
+# Raiding opens and closes at restarts. Each start tells our mod, DayZ Chat Commands,
+# whether it is allowed; an admin can overrule that until the next restart (D26).
+
+restarts = ["02:00", "08:00", "14:00", "18:00", "22:00"]
+
+[raiding] # opening and closing time; leave a day out to close it completely
+monday = ["14:00", "22:00"]
+tuesday = ["14:00", "22:00"]
+wednesday = ["14:00", "22:00"]
+thursday = ["14:00", "22:00"]
+friday = ["14:00", "22:00"]
+saturday = ["08:00", "22:00"]
+sunday = ["08:00", "22:00"]

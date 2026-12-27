@@ -1,0 +1,38 @@
+name: dayz
+
+x-common: &common
+  image: woodrow-dayz-server
+  build: .
+  init: true
+  user: "1500:1500"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  env_file: ["${DAYZ_DATA:-/srv/dayz}/secrets.env"]
+  environment:
+    TZ: America/Denver # sets the in-game clock and the times in DayZ's logs
+
+services:
+  # The game. It cannot see the saved Steam login or the Workshop downloads.
+  server:
+    <<: *common
+    command: [run]
+    network_mode: host
+    restart: unless-stopped
+    stop_signal: SIGINT # DayZ saves the world and exits cleanly on SIGINT
+    stop_grace_period: 90s
+    mem_limit: 13g
+    volumes:
+      - ./config:/config:ro
+      - ${DAYZ_DATA:-/srv/dayz}/server:/data/server
+      - ${DAYZ_DATA:-/srv/dayz}/profiles:/data/profiles
+      - ${DAYZ_DATA:-/srv/dayz}/versions:/data/versions
+      - ${DAYZ_DATA:-/srv/dayz}/backups:/data/backups
+
+  # Downloads and checks; started only by the ./dayz script.
+  # /data is a single mount because mods are hard-linked from workshop to server.
+  tools:
+    <<: *common
+    profiles: [tools]
+    volumes:
+      - ./config:/config:ro
+      - ${DAYZ_DATA:-/srv/dayz}:/data

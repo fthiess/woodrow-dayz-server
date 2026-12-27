@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - run: terraform fmt -check -recursive -diff
+      - run: terraform init -backend=false -lockfile=readonly
+        working-directory: terraform
+      - run: terraform validate
+        working-directory: terraform
+
+  first-boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false # the wrapper does not pass piped input to console
+      - name: Check the first-boot file against cloud-init's schema
+        shell: bash # adds pipefail
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends cloud-init
+          # Rendered from an empty folder, because console needs the state bucket here.
+          template="$PWD/files/cloud-init.yaml.tftpl"
+          mkdir /tmp/render && cd /tmp/render
+          echo "base64encode(templatefile(\"$template\", { admin_user = \"admin\", host_setup = \"IyEvYmluL3NoCg==\" }))" \
+            | terraform console | tr -d '"' | base64 -d > /tmp/cloud-init.yaml
+          cat /tmp/cloud-init.yaml
+          grep -q host-setup.sh /tmp/cloud-init.yaml
+          cloud-init schema --config-file /tmp/cloud-init.yaml
+        working-directory: terraform
+
+  scripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck server/dayz scripts/deploy.sh terraform/files/host-setup.sh
+      - run: pipx run ruff==0.15.21 check . && pipx run ruff==0.15.21 format --check .
+      - run: python3 -m unittest discover tests -v
+        working-directory: server
+      - name: Deploy twice to this machine, with a stand-in for ssh
+        run: |
+          sudo install -d -o "$USER" /opt/dayz
+          mkdir /tmp/bin && printf '#!/bin/bash\nshift\nexec bash -c "$*"\n' > /tmp/bin/ssh && chmod +x /tmp/bin/ssh
+          export PATH="/tmp/bin:$PATH"
+          scripts/deploy.sh --without-our-mods
+          before=$(stat -c %i /opt/dayz/server)
+          touch /opt/dayz/server/made-by-hand
+          scripts/deploy.sh --without-our-mods
+          test "$before" = "$(stat -c %i /opt/dayz/server)" # open shells stay valid
+          test ! -e /opt/dayz/server/made-by-hand
+          test -x /opt/dayz/server/dayz
+          test "$(cat /opt/dayz/server/config/REVISION)" = "$(git rev-parse HEAD)"
+
+  # Everything short of the game itself, which needs a Steam account.
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare a data folder
+        run: |
+          mkdir -p /tmp/dayz/{server,workshop,profiles,versions,backups,steam}
+          printf 'SERVER_PASSWORD=ci\nADMIN_PASSWORD=ci\nSTEAM_USERNAME=ci\n' > /tmp/dayz/secrets.env
+          sudo chown -R 1500:1500 /tmp/dayz/*/
+          echo "DAYZ_DATA=/tmp/dayz" >> "$GITHUB_ENV"
+      - run: docker compose build server
+        working-directory: server
+      - run: ./dayz check && ./dayz update --dry-run
+        working-directory: server
+      - name: The container's clock is on Mountain Time
+        run: docker compose run --rm --entrypoint date server +%Z | grep -E '^M[SD]T'
+        working-directory: server
+      - name: SteamCMD starts and can update itself
+        run: |
+          docker compose --profile tools run --rm --entrypoint python3 tools -c "
+          import sys; sys.path.insert(0, '/usr/local/bin')
+          import manage; from pathlib import Path
+          manage.steamcmd(manage.Paths(Path('/data'), Path('/config')), ['+login', 'anonymous'], ['Waiting for user info...OK'])"
+          test -f /tmp/dayz/steam/steamcmd/linux64/steamclient.so || sudo test -f /tmp/dayz/steam/steamcmd/linux64/steamclient.so
+        working-directory: server
+      - name: Starting before installation fails with a clear message
+        run: |
+          docker compose run --rm server 2>&1 | tee /tmp/run.log || true
+          grep "not installed yet" /tmp/run.log
+        working-directory: server

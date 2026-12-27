@@ -1,0 +1,32 @@
+{
+  "GeneralData": {
+    "disableBaseDamage": true,
+    "disableContainerDamage": true
+  },
+  "PlayerData": {
+    "disablePersonalLight": true
+  },
+  "BaseBuildingData": {
+    "HologramData": {
+      "disableIsCollidingBBoxCheck": true,
+      "disableIsCollidingPlayerCheck": true,
+      "disableIsClippingRoofCheck": true,
+      "disableIsBaseViableCheck": true,
+      "disableIsCollidingGPlotCheck": true,
+      "disableIsCollidingAngleCheck": true,
+      "disableIsPlacementPermittedCheck": true,
+      "disableHeightPlacementCheck": true,
+      "disableIsUnderwaterCheck": true,
+      "disableIsInTerrainCheck": true,
+      "disableColdAreaBuildingCheck": true
+    },
+    "ConstructionData": {
+      "disablePerformRoofCheck": true,
+      "disableIsCollidingCheck": true,
+      "disableDistanceCheck": true,
+      "disableItemFalling": true,
+      "disableDropAttachmentsOnFall": true,
+      "disableRefundMaterialsOnFall": true
+    }
+  }
+}

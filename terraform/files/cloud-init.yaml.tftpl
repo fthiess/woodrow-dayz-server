@@ -1,0 +1,26 @@
+#cloud-config
+# First-boot setup. The work is in host-setup.sh, which is safe to run again.
+
+hostname: dayz
+timezone: America/Denver
+
+users:
+  - name: ${admin_user}
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+
+package_update: true
+packages:
+  - docker.io
+  - docker-buildx
+  - docker-compose-v2
+
+write_files:
+  - path: /usr/local/sbin/host-setup.sh
+    permissions: "0755"
+    encoding: b64
+    content: ${host_setup}
+
+runcmd:
+  - [/usr/local/sbin/host-setup.sh, ${admin_user}]

@@ -1,0 +1,108 @@
+# Every mod on the server, in load order. Dependencies go before the mods that
+# need them (for example CF before anything built on it).
+#
+#   [[mod]]
+#   id = 1559212036          # the number in the Workshop link
+#   folder = "@cf"           # lowercase, no spaces
+#   side = "both"            # "both": players need it too; "server": server only
+#   why = "Library that most other mods need"
+#
+# A mod that adds items also needs a loot table in loot/.
+#
+# After editing: commit, scripts/deploy.sh, then `./dayz update` on the server.
+
+[[mod]]
+id = 1559212036
+folder = "@cf"
+side = "both"
+why = "Community Framework: library that the other mods need"
+
+[[mod]]
+id = 1564026768
+folder = "@community-online-tools"
+side = "both"
+why = "In-game admin tools: teleport, heal, spawn, weather"
+
+[[mod]]
+id = 1680019590
+folder = "@server_information_panel"
+side = "both"
+why = "Shows the welcome text and the recording notice (config/profiles/ServerPanel)"
+
+[[mod]]
+id = 3861980213
+folder = "@woodrow_serverpack"
+side = "both"
+why = "LBmaster Core, Advanced Groups and Earplugs. Also needs a private server file (README)"
+
+[[mod]]
+id = 3556131153
+folder = "@rag_core"
+side = "both"
+why = "Library that RaG BaseBuilding needs"
+
+[[mod]]
+id = 3157695626
+folder = "@rag_basebuilding"
+side = "both"
+why = "Build bases from walls, floors, roofs and gates"
+
+[[mod]]
+id = 1762444175
+folder = "@uncuepas_civilian_clothing"
+side = "both"
+why = "More civilian clothing"
+
+[[mod]]
+id = 1797720064
+folder = "@windstridesclothingpack"
+side = "both"
+why = "More clothing and bags"
+
+[[mod]]
+id = 3210162677
+folder = "@mmg_base_storage"
+side = "both"
+why = "Lockers, crates and gun racks for bases"
+
+[[mod]]
+id = 3322252091
+folder = "@mounts_and_sights"
+side = "both"
+why = "Weapon mounts and sights"
+
+[[mod]]
+id = 2303483532
+folder = "@carcover"
+side = "both"
+why = "Cover a parked car to protect it and save server load"
+
+[[mod]]
+id = 3619921833
+folder = "@autorun_enhanced"
+side = "both"
+why = "Keep running without holding a key"
+
+[[mod]]
+id = 1827241477
+folder = "@breachingcharge"
+side = "both"
+why = "Explosive charges for raiding gates and doors"
+
+[[mod]]
+id = 3822959525 # must load after @breachingcharge
+folder = "@breachingcharge_fixes"
+side = "both"
+why = "Makes Breachingcharge work on DayZ 1.30"
+
+[[mod]]
+id = 3015212770
+folder = "@zens_tire_rack"
+side = "both"
+why = "A rack that stores car wheels"
+
+[[mod]]
+id = 3784735085
+folder = "@real_names"
+side = "both"
+why = "Real names for weapons, vehicles and some gear"

@@ -1,0 +1,13 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+# Secrets: only the .example file belongs in git
+*.env
+# Written by scripts/deploy.sh
+server/config/REVISION
+# Python
+__pycache__/
+.ruff_cache/

@@ -1,0 +1,45 @@
+{
+    "version": 1,
+    "levels": [
+        {
+            "level": 0,
+            "maxPlayerCount": 20,
+            "upgradeCost": 0,
+            "subgroups": [
+                {
+                    "size": 10,
+                    "offlineOnly": 0,
+                    "nameOverride": ""
+                },
+                {
+                    "size": 10,
+                    "offlineOnly": 0,
+                    "nameOverride": ""
+                },
+                {
+                    "size": 10,
+                    "offlineOnly": 0,
+                    "nameOverride": ""
+                },
+                {
+                    "size": 10,
+                    "offlineOnly": 0,
+                    "nameOverride": ""
+                },
+                {
+                    "size": 10,
+                    "offlineOnly": 0,
+                    "nameOverride": ""
+                },
+                {
+                    "size": 10,
+                    "offlineOnly": 0,
+                    "nameOverride": ""
+                }
+            ],
+            "groupMarkerLimitAdded": 30,
+            "groupPingsLimitAdded": 0,
+            "groupPlotpolesLimitAdded": 0
+        }
+    ]
+}
