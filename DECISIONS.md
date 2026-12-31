@@ -227,3 +227,14 @@ The result was compared with the tables the server was using: the same items, in
 - **CarCover:** 30 civilian nets, at least 15. The 15 in D16 was a guess, and low for the roughly 43 vehicles that can be covered.
 - **Digital code locks:** 120, at least 80, which is DayZ's total for its three kinds of lock. D22 removed the two combination locks without replacing them, which left 35 locks in place of 120.
 - **The server list links to `SERVER-GUIDE-FOR-PLAYERS.md`** (called `SERVER-SETUP.md` until now) instead of giving the raid hours. The recording notice stays in the description.
+
+## D33: Cars are kept for 45 days after uncovering (2026-12-30, owner's call)
+
+The first car that anyone uncovered was deleted five minutes later, with nobody else online. Its driver had driven it a short way, got out, and walked about 130 m.
+
+CarCover deletes a car when it is covered and creates a new one when it is uncovered. DayZ keeps the cars it places itself according to `events.xml`, but a car created by a script gets the lifetime in `types.xml`: 3 seconds, or 30 minutes for `Offroad_02`. CarCover sets 45 days when it creates the car. Using the car then probably resets that to the value in `types.xml`, and the car lasts only while a player is near (`CleanupAvoidance` is 100 m). DayZ does not log its reason, so this rests on the settings, the mods' code, the timing, and [other server owners' reports](https://steamcommunity.com/app/221100/discussions/0/4413047330427089832).
+
+`vehicles.xml` therefore repeats DayZ's entries for the 16 vehicles of its own that CarCover can cover, with a lifetime of 45 days. That is the value CarCover uses for a covered car.
+
+- **Side effect:** DayZ may not count an uncovered car as one of its own, and place another. The number of cars could slowly grow, and abandoned ones now stay for 45 days.
+- **Not included:** boats and motorbikes, which can't be covered. One that an admin creates may still disappear.

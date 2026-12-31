@@ -389,6 +389,15 @@ class SettingsTest(TempCase):
         for table in manage.load_author_tables(config / "loot/authors.toml"):
             self.assertTrue(table.url or table.file.split("/")[0] in mods, table.name)
 
+    def test_vehicles_that_can_be_covered_are_kept(self):
+        cars = manage.read_types(SERVER_DIR / "config/loot/vehicles.xml")
+        self.assertEqual(len(cars), 16)
+        for car in cars:
+            # 45 days, as CarCover gives a car when it is uncovered. DayZ's own 3 seconds lose the car.
+            self.assertEqual(car.findtext("lifetime"), "3888000", car.get("name"))
+            # events.xml decides how many there are; an amount here would add more.
+            self.assertEqual((car.findtext("nominal"), car.findtext("min")), ("0", "0"), car.get("name"))
+
     def test_charges_only_target_gates_and_doors(self):
         settings = manage.read_json(SERVER_DIR / "config/profiles/BreachingCharge/breachingcharge.json")
         # A target whose tier does not exist cannot be raided, and the mod does not say so.
