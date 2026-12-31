@@ -18,11 +18,10 @@ A DayZ 1.30 server for the owner's friends, on Livonia, in one container on one 
 | Mods and gameplay changes | See `SERVER-GUIDE-FOR-PLAYERS.md` |
 | Clock | Mountain Time, except the records in `versions/`, which are UTC |
 
-Proven to work: joining with the mods, the admin tools, a clean save on stop, recovery after a reboot, restoring a backup to a spare disk, rebuilding the VM, Advanced Groups, several players at once (three so far), building with RaG BaseBuilding, building in normally forbidden places, the no-build zones, the tire rack, bases that weapons can't damage, and `!restart` with its countdown.
+Proven to work: joining with the mods, the admin tools, a clean save on stop, recovery after a reboot, restoring a backup to a spare disk, rebuilding the VM, Advanced Groups, several players at once (three so far), building with RaG BaseBuilding, building in normally forbidden places, the no-build zones, the tire rack, bases that weapons can't damage, `!restart` with its countdown, and covering, uncovering and then using a car (D33).
 
 Not tried yet, as far as we know:
 
-- Whether an uncovered car now stays (D33): uncover one, drive it, get out, and go more than 200 m away for 10 minutes. Then the same across a restart
 - Opening a gate with a breaching charge, and removing a code lock with the raid saw
 - Whether both are refused outside raid hours when the flag is up, and allowed when there is no flag
 - Whether someone outside the group is stopped from building and dismantling near a flag

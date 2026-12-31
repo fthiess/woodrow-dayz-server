@@ -236,5 +236,7 @@ CarCover deletes a car when it is covered and creates a new one when it is uncov
 
 `vehicles.xml` therefore repeats DayZ's entries for the 16 vehicles of its own that CarCover can cover, with a lifetime of 45 days. That is the value CarCover uses for a covered car.
 
+Tested in the game on 2026-12-31: an uncovered car that had been driven was still there after nearly 15 minutes with its driver up to 250 m away, and another after two restarts.
+
 - **Side effect:** DayZ may not count an uncovered car as one of its own, and place another. The number of cars could slowly grow, and abandoned ones now stay for 45 days.
 - **Not included:** boats and motorbikes, which can't be covered. One that an admin creates may still disappear.
