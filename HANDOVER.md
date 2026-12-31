@@ -18,11 +18,10 @@ A DayZ 1.30 server for the owner's friends, on Livonia, in one container on one 
 | Mods and gameplay changes | See `SERVER-GUIDE-FOR-PLAYERS.md` |
 | Clock | Mountain Time, except the records in `versions/`, which are UTC |
 
-Proven to work: joining with the mods, the admin tools, a clean save on stop, recovery after a reboot, restoring a backup to a spare disk, rebuilding the VM, Advanced Groups, several players at once (three so far), building with RaG BaseBuilding, building in normally forbidden places, the no-build zones, the tire rack, bases that weapons can't damage, and `!restart` with its countdown.
+Proven to work: joining with the mods, the admin tools, a clean save on stop, recovery after a reboot, restoring a backup to a spare disk, rebuilding the VM, Advanced Groups, several players at once (three so far), building with RaG BaseBuilding, building in normally forbidden places, the no-build zones, the tire rack, bases that weapons can't damage, `!restart` with its countdown, and covering, uncovering and then using a car (D33).
 
 Not tried yet, as far as we know:
 
-- Covering a car
 - Opening a gate with a breaching charge, and removing a code lock with the raid saw
 - Whether both are refused outside raid hours when the flag is up, and allowed when there is no flag
 - Whether someone outside the group is stopped from building and dismantling near a flag
@@ -88,6 +87,7 @@ python3 -c "import base64,hashlib,sys; print(base64.b64encode(hashlib.sha256(sys
 - **Test our mod on a private copy first,** together with its self-test (see its README).
 - **Code Lock (1646187754) and RaG BaseBuilding can't be used together** on DayZ 1.30 (D22).
 - **DayZ says little about bad loot tables.** A name that the mod doesn't have is skipped silently, so compare our own tables with the mod after an update. For the authors' tables, a warning in the container's log names items in `authors.toml` that no longer exist.
+- **DayZ deletes cars that a mod or an admin creates,** unless their lifetime in the loot tables is long. Uncovering a car creates a new one, and the first car anyone uncovered was lost this way. `vehicles.xml` fixes this for cars that can be covered, but not for boats and motorbikes (D33). RaG Core's `Vehicle_*.log` shows when a car was deleted.
 - **After people have played, DayZ may hang while closing.** Docker then forces it to stop after 90 seconds, so the `.RPT` log has no "Termination successfully completed". This happened twice on 2026-12-24, the first time before D16's mods were added. Both times the world had already been saved: the files in `storage_1/data` carry the time of the stop, or the next start loads a `.bin` with a higher `stamp` than its `.001`. The cause is unknown.
 - **The server list holds about 1024 bytes** for the mods, their keys and the description together. Too much, and the launcher says "This server is unable to transmit all data". Each mod takes 20 to 40, so shorten the description if that appears after adding mods.
 - **Weather is saved with the world.** `weather.xml` needs `reset="1"`, or DayZ restores the old limits and ignores the file's.

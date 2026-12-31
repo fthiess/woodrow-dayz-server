@@ -8,7 +8,7 @@
 | Infrastructure tools | D4 |
 | Network and access | D5 |
 | Mods | D6, amended by D9; D12, D13, D15, D16, D20, D22, D24, D28 (our own addon), D29 |
-| Gameplay changes | D14, N2, D16 (loot), amended by D31 and D32, D19 (starting gear), D21 (no-build zones), D30 (first person only) |
+| Gameplay changes | D14, N2, D16 (loot), amended by D31 and D32, D33 (cars are kept after uncovering), D19 (starting gear), D21 (no-build zones), D30 (first person only) |
 | Flags, raiding and restarts | D22, D23, amended by D26, D27, D28, D32 (number of code locks) |
 | Chat log and commands | D26, D27, D28 |
 | Day, night and weather | D17, amended by D23; D18 |

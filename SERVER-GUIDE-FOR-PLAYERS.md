@@ -34,7 +34,7 @@ Players need all of these. The DayZ launcher offers to install them when joining
 | [WindstridesClothingPack](https://steamcommunity.com/sharedfiles/filedetails/?id=1797720064) | Clothing and bags | Half the author's loot | D16 |
 | [MMG Base Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3210162677) | Lockers, crates and gun racks | Loot table tidied for Livonia. *Important: Code locks can't be fitted to MMG storage due to an incompatibility. To be protected, storage must be inside a protected base*. | D16, D22 |
 | [Mounts & Sights](https://steamcommunity.com/sharedfiles/filedetails/?id=3322252091) | Weapon mounts and sights | Loot table adjusted for Livonia | D16 |
-| [CarCover](https://steamcommunity.com/sharedfiles/filedetails/?id=2303483532) | Covers that protect a parked car | 30 civilian nets instead of 120 of three kinds | D16, D32 |
+| [CarCover](https://steamcommunity.com/sharedfiles/filedetails/?id=2303483532) | Covers that protect a parked car | 30 civilian nets instead of 120 of three kinds. Cars are kept for 45 days after they are uncovered; see below | D16, D32, D33 |
 | [AutoRun Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=3619921833) | Running without holding a key | None | D20 |
 | [Breachingcharge](https://steamcommunity.com/sharedfiles/filedetails/?id=1827241477) | Explosive charges for raiding | Only gates, doors and hatches; [Northmen's timings](https://thenorthmendayz.com/raiding-guides/) | D22 |
 | [Breachingcharge Fixes](https://steamcommunity.com/sharedfiles/filedetails/?id=3822959525) | Makes Breachingcharge work on DayZ 1.30 | None | D22 |
@@ -94,6 +94,10 @@ Items meant for Tier 4 areas appear in Tier 3, because Livonia has no Tier 4.
 ### Digital code locks instead of combination locks
 
 DayZ's two combination locks (3 and 4 digits) no longer appear, and any left lying in the world are removed at each start (D22, D27). DayZ's own digital code lock takes their place. The game keeps up to 120 of them in the world, in industrial and farm buildings: as many as DayZ's three kinds of lock together (D32). They fit DayZ's gates, RaG's gates and doors, and tents, but not MMG storage. The raid saw is the way to break one; see **Flags and raiding**.
+
+### Cars that have been covered
+
+CarCover removes a car when it is covered, and makes a new one when it is uncovered. DayZ would delete that new car soon after its driver walked away, with everything in it. `vehicles.xml` keeps such cars, and cars that an admin creates, for 45 days without use instead (D33). It covers the 16 vehicles of DayZ's own that can be covered, not boats or motorbikes.
 
 ## Changes to how the game plays
 
