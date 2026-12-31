@@ -77,6 +77,8 @@ Apart from `serverDZ.cfg` and `mods.toml`, these are copied into place at every 
 
 **Adding a mod with items:** without a loot table, its items never appear, and some vanish soon after being placed. Most mods come with one: name it in `loot/authors.toml`. Otherwise write one in `loot/`, using only what Livonia's `cfglimitsdefinition.xml` lists. **Removing a mod deletes its items from the world,** including storage and what is in it.
 
+**Changing the map, adding a mod with vehicles, or a DayZ update that brings new ones:** update `loot/vehicles.xml`. It lists by name the vehicles that DayZ must not delete after a mod or an admin creates them, which includes every car that is uncovered (D33). Any vehicle in CarCover's settings (`/srv/dayz/profiles/CarCover/CarCover.json`) that also exists on the server needs an entry with a lifetime of 3888000 seconds. DayZ gives no warning about a missing one: the car just disappears, with everything in it. To test, uncover a car, drive it, and go more than 200 m away for 10 minutes.
+
 ## LBmaster Advanced Groups
 
 This paid mod does not install like the others. The server owner has the license, and the downloads are in `lbmaster/`, next to this repo on the owner's PC.
@@ -172,6 +174,8 @@ terraform apply -var bootstrap_ssh=true -replace=google_compute_instance.dayz
 ```
 
 Then follow **After every build**. Expect the server to be offline for about 15 minutes, including the Tailscale sign-in.
+
+Game settings and loot tables, including the one that keeps uncovered cars (D33), come from this repo with `scripts/deploy.sh`, so they need no steps of their own. Deploy an up-to-date `main`. If the data disk is new as well, some settings are not in the repo: see **Settings that are not in this repo** in `SERVER-GUIDE-FOR-PLAYERS.md`.
 
 ## Restoring a backup
 
