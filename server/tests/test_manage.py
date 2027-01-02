@@ -312,6 +312,15 @@ class SettingsTest(TempCase):
         )
         self.assertIn('name="hats.xml"', (self.mission / "cfgeconomycore.xml").read_text())
 
+    def test_changes_lifetimes_in_an_authors_table(self):
+        self.write_author(
+            'file = "@hats/types.xml"\nlifetimes = { Cap = 100, Top = 200 }',
+            '<types><type name="cap"><lifetime>1</lifetime></type><type name="Top"/>'
+            '<type name="Old"><lifetime>3</lifetime></type></types>',
+        )
+        found = {name: item.findtext("lifetime") for name, item in self.author_table().items()}
+        self.assertEqual(found, {"cap": "100", "Top": "200", "Old": "3"})
+
     def test_fits_an_authors_table_to_the_map(self):
         self.write_author(
             'file = "@hats/types.xml"',
@@ -343,6 +352,8 @@ class SettingsTest(TempCase):
             'url = "https://example.com"',
             'file = "@hats/a.xml"\ntypo = 1',
             'file = "@hats/a.xml"\namounts = { Cap = 4 }',
+            'file = "@hats/a.xml"\nlifetimes = { Cap = "4" }',
+            'file = "@hats/a.xml"\nlifetimes = { Cap = 0 }',
         ):
             with self.subTest(entry), self.assertRaises(manage.ServerError):
                 manage.load_author_tables(self.write(self.root / "authors.toml", f"[hats]\n{entry}"))
@@ -388,6 +399,13 @@ class SettingsTest(TempCase):
         mods = {mod.folder for mod in manage.load_mods(config / "mods.toml")}
         for table in manage.load_author_tables(config / "loot/authors.toml"):
             self.assertTrue(table.url or table.file.split("/")[0] in mods, table.name)
+
+    def test_one_raid_saw_is_enough_for_a_code_lock(self):
+        folder = SERVER_DIR / "config/profiles/RaG_Core/Configs/RaG_Core"
+        lock = manage.read_json(folder / "DigitalCodeLock.json")
+        # The damage is done after each round, and a raid saw has 100 health.
+        damage = lock["DigitalCodeLockRaidToolDamage"] * lock["DigitalCodeLockRaidIncrements"]
+        self.assertEqual(damage, 100)
 
     def test_vehicles_that_can_be_covered_are_kept(self):
         cars = manage.read_types(SERVER_DIR / "config/loot/vehicles.xml")

@@ -8,6 +8,7 @@
 #   scale = 0.5                       # multiplies nominal and min, rounded up; min is at most nominal
 #   skip = ["Item"]                   # items to leave out
 #   amounts = { Item = [15, 7] }      # nominal and min for one item
+#   lifetimes = { Item = 864000 }     # seconds without use until DayZ deletes it, with its contents
 #
 # Always done: Tier4 becomes Tier3 where the map has no Tier4, and other places, tiers, tags and
 # categories that the map does not have are removed.
@@ -29,6 +30,14 @@ skip = [
     "mmg_supply_crate_unfinished_wood",
     "mmg_supply_crate_unfinished_grey",
 ]
+# The author gives these 4 hours, and other storage 10 days. A flag only refreshes things once a
+# day, so it could not save them or what was in them (D34).
+[mmg_storage.lifetimes]
+mmg_crate04_olive = 864000
+mmg_old_safe_green = 864000
+mmg_old_safe_grey = 864000
+mmg_old_table = 864000
+mmg_wall_shelf_wood = 864000
 
 [mounts_and_sights]
 # The mod's own readme links to this.

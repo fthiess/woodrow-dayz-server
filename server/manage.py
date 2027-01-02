@@ -77,6 +77,7 @@ class AuthorTable:
     scale: float = 1
     skip: list[str] = field(default_factory=list)
     amounts: dict[str, list[int]] = field(default_factory=dict)  # item to nominal and min
+    lifetimes: dict[str, int] = field(default_factory=dict)  # seconds without use until DayZ deletes it
 
 
 @dataclass(frozen=True)
@@ -326,6 +327,8 @@ def load_author_tables(path: Path) -> list[AuthorTable]:
             raise ServerError(f"{path.name}: there is also a {table.name}.xml")
         if any(not isinstance(pair, list) or len(pair) != 2 for pair in table.amounts.values()):
             raise ServerError(f"{path.name}: {table.name}: amounts are [nominal, min]")
+        if any(type(seconds) is not int or seconds <= 0 for seconds in table.lifetimes.values()):
+            raise ServerError(f"{path.name}: {table.name}: lifetimes are whole seconds")
     return tables
 
 
@@ -378,7 +381,8 @@ def adapt_table(root: ElementTree.Element, table: AuthorTable, limits: set) -> N
     """Make our changes to an author's table, and fit it to the map."""
     skip = {name.lower() for name in table.skip}
     amounts = {name.lower(): values for name, values in table.amounts.items()}
-    unknown = (skip | set(amounts)) - {item.get("name", "").lower() for item in root}
+    lifetimes = {name.lower(): seconds for name, seconds in table.lifetimes.items()}
+    unknown = (skip | set(amounts) | set(lifetimes)) - {item.get("name", "").lower() for item in root}
     if unknown:  # the author may have removed them, which is no reason not to start
         print(f"Warning: {table.name}: the author's table has no {', '.join(sorted(unknown))}", flush=True)
     latest = {item.get("name", "").lower(): item for item in root}  # authors sometimes list one twice
@@ -395,6 +399,11 @@ def adapt_table(root: ElementTree.Element, table: AuthorTable, limits: set) -> N
                 number.text = str(amounts[name][index])
             elif number is not None and table.scale != 1:
                 number.text = str(math.ceil(int(number.text) * table.scale))
+        if name in lifetimes:
+            lifetime = item.find("lifetime")
+            if lifetime is None:
+                lifetime = ElementTree.SubElement(item, "lifetime")
+            lifetime.text = str(lifetimes[name])
         nominal, least = item.find("nominal"), item.find("min")
         if table.scale != 1 and nominal is not None and least is not None:
             least.text = str(min(int(least.text), int(nominal.text)))  # some authors have it higher

@@ -159,7 +159,7 @@ Modeled on Northmen, using mods and settings only: the owner does not want custo
 - **Tents and barrels are protected from weapons too.** Otherwise a tent with a code lock could be blown up at any hour. This has one switch for the whole server as well.
 - **One flag per group, falling in 5 days.** Northmen's figure isn't published. `GroupLevels.json` moved into the repo with it, because it adds to the number of flags.
 
-*Later updated by: D28, D32*
+*Later updated by: D28, D32, D34*
 
 ## D23: Scheduled restarts open and close raiding (2026-12-25, owner's call)
 
@@ -240,3 +240,10 @@ Tested in the game on 2026-12-31: an uncovered car that had been driven was stil
 
 - **Side effect:** DayZ may not count an uncovered car as one of its own, and place another. The number of cars could slowly grow, and abandoned ones now stay for 45 days.
 - **Not included:** boats and motorbikes, which can't be covered. One that an admin creates may still disappear.
+
+## D34: One raid saw per code lock, and storage that lasts (2027-01-01, owner's call)
+
+Two settings did not do what was meant. Both were found by reading the mods' code, before anyone ran into them.
+
+- **Raid saw:** `DigitalCodeLockRaidToolDamage` is now 20 instead of 100. RaG Core applies it after each of the five rounds, not once per lock, and a raid saw has 100 health. So every round ruined a saw, and a new lock took five, with about four in the whole world. Now one saw in perfect condition lasts for one lock.
+- **Storage:** the two old safes, the old table, the wall shelf and the olive metal crate now last 10 days without use, like the author's other storage, instead of 4 hours. A flag refreshes things only once a day (`flagLifetimeRefreshTime`), so it could not save them, and everything in them would have been lost. `authors.toml` has a new key for this, `lifetimes`. Kits keep the author's 4 hours.

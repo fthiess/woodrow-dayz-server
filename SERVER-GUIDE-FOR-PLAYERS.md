@@ -82,7 +82,7 @@ DayZ's own loot is unchanged, except that digital code locks replace combination
 |---|---|---|
 | `windstride.xml` | 559 | Half |
 | `uncuepa_clothing.xml` | 456 | The author gives none. Three of each, found where the matching normal item is found |
-| `mmg_storage.xml` | 109 | Same, without names that Livonia or the mod no longer has |
+| `mmg_storage.xml` | 109 | Same, without names that Livonia or the mod no longer has. The old safes, old table, wall shelf and olive metal crate last 10 days without use, like the other storage, instead of 4 hours |
 | `mounts_and_sights.xml` | 91 | Same |
 | `carcover.xml` | 30 | Reduced from 120 |
 | `raiding.xml` | 64 | Written by us: 4 raid saws and the ingredients for charges |
@@ -132,7 +132,7 @@ A group's flag protects everything within 60 m, and 30 m up and down. Each group
 |---|---|---|
 | Homemade charge | Wooden gates, doors and hatches, including RaG's: 1. Half-metal gates: 2 | Gunpowder is charcoal and sulfur. 5 gunpowder and a burlap sack make an explosive; add a handheld radio |
 | Heavy charge | Any gate or door, including full metal: 1 | 2 C4 sticks and duct tape; add a detonator, then an electronic repair kit |
-| Raid saw | Code locks on gates, doors and tents: 15 minutes, in 5 rounds. The saw and the lock are both used up | Found at top military sites. Ordinary hacksaws don't work |
+| Raid saw | Code locks on gates, doors and tents: 15 minutes, in 5 rounds. The lock is used up, and so is a saw in perfect condition. A damaged saw may not last that long; a sharpening stone repairs it | Found at top military sites. Ordinary hacksaws don't work |
 
 Charges take 3 seconds to place and 5 minutes to go off. Hands, a screwdriver or pliers can defuse one in 20 seconds. MMG lockers, crates and gun racks can't have locks, so anyone who gets into a base can open them.
 
