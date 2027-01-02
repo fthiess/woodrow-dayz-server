@@ -12,7 +12,7 @@
     "DigitalCodeLockDeleteAfterRaid": 1,
     "DigitalCodeLockRaidTimeSeconds": 900.0,
     "DigitalCodeLockRaidIncrements": 5,
-    "DigitalCodeLockRaidToolDamage": 100.0,
+    "DigitalCodeLockRaidToolDamage": 20.0,
     "DigitalCodeLockRaidTools": [
         "mmg_raidsaw"
     ],
